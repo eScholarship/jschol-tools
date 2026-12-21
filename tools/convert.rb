@@ -1029,7 +1029,7 @@ def parseUCIngest(itemID, inMeta, fileType, isPending)
   attrs[:pub_submit] = parseDate(inMeta.text_at("./context/dateSubmitted"))
   attrs[:pub_accept] = parseDate(inMeta.text_at("./context/dateAccepted"))
   attrs[:pub_publish] = parseDate(inMeta.text_at("./context/datePublished"))
-
+  attrs[:thesis_dept] = inMeta.text_at("./context/department")
   # Record submitter (especially useful for forensics)
   attrs[:submitter] = inMeta.xpath("./history/stateChange").map { |sc|
     sc[:state] =~ /^(new|uploaded|pending|published)/ && sc[:who] ? sc[:who] : nil
